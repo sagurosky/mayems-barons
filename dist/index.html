@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#15251f" />
+    <title>Road Rash — prototipo de conducción</title>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div class="vignette"></div>
+    <header class="hud">
+      <div class="brand"><span class="brand-mark">RR</span><div><strong>ROAD RASH</strong><small>PROTOTIPO DE CONDUCCIÓN</small></div></div>
+      <div class="readout"><span>VELOCIDAD</span><strong><b id="speed">0</b><small> km/h</small></strong></div>
+      <div class="readout distance"><span>RECORRIDO</span><strong><b id="distance">0</b><small> m</small></strong></div>
+    </header>
+    <div class="message" id="message"><span class="pulse"></span> LISTO PARA SALIR</div>
+    <section class="tuning" aria-label="Ajustes de conducción">
+      <strong>AJUSTES DE MANEJO</strong>
+      <label for="acceleration">Aceleración <output id="acceleration-value">50 km/h/s</output></label>
+      <input id="acceleration" type="range" min="5" max="100" step="5" value="50" />
+      <label for="max-speed">Velocidad máxima <output id="max-speed-value">250 km/h</output></label>
+      <input id="max-speed" type="range" min="30" max="400" step="5" value="250" />
+      <label for="turn-acceleration">Acel. de giro <output id="turn-acceleration-value">2.5 rad/s²</output></label>
+      <input id="turn-acceleration" type="range" min="0.2" max="4" step="0.1" value="2.5" />
+      <label for="turn-radius">Radio a fondo <output id="turn-radius-value">13 m</output></label>
+      <input id="turn-radius" type="range" min="5" max="60" step="1" value="13" />
+      <label for="lean-factor">Factor de inclinación <output id="lean-factor-value">1.25×</output></label>
+      <input id="lean-factor" type="range" min="0.5" max="2" step="0.05" value="1.25" />
+      <label for="drift-reduction">Reducción en derrape <output id="drift-reduction-value">20%</output></label>
+      <input id="drift-reduction" type="range" min="0" max="80" step="5" value="20" />
+    </section>
+    <div class="controls-hint"><kbd>W</kbd><kbd>↑</kbd> acelerar <i></i> <kbd>S</kbd><kbd>↓</kbd> frenar <i></i> <kbd>A</kbd><kbd>D</kbd> girar <i></i> <kbd>Shift</kbd> mantener inclinación y giro <i></i> <kbd>Espacio</kbd> derrapar <i></i> <kbd>R</kbd> recuperar</div>
+    <div class="touch-controls" aria-label="Controles táctiles">
+      <button data-control="left" aria-label="Girar a la izquierda">◀</button>
+      <div><button data-control="gas" aria-label="Acelerar">▲</button><button data-control="brake" aria-label="Frenar">▼</button></div>
+      <button data-control="right" aria-label="Girar a la derecha">▶</button>
+    </div>
+    <link rel="stylesheet" href="./assets/game.css" />
+    <script type="module" src="./assets/game.js"></script>
+  </body>
+</html>
